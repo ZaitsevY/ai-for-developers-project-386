@@ -1,20 +1,35 @@
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
-const args = ["install"];
 const isCi = process.env.CI === "true" || process.env.CI === "1";
+
+function run(command, args) {
+  const result =
+    process.platform === "win32"
+      ? spawnSync([command, ...args].join(" "), {
+          stdio: "inherit",
+          shell: true,
+        })
+      : spawnSync(command, args, { stdio: "inherit" });
+
+  if (result.error) {
+    console.error(`Не удалось запустить ${command}:`, result.error.message);
+    process.exit(1);
+  }
+
+  if (result.status !== 0) {
+    process.exit(result.status ?? 1);
+  }
+}
+
+const installArgs = ["install"];
 if (isCi && existsSync("pnpm-lock.yaml")) {
-  args.push("--frozen-lockfile");
+  installArgs.push("--frozen-lockfile");
 }
 
-const result = spawnSync("pnpm", args, {
-  stdio: "inherit",
-  shell: process.platform === "win32",
-});
+run("pnpm", installArgs);
 
-if (result.error) {
-  console.error("Не удалось запустить pnpm:", result.error.message);
-  process.exit(1);
+// В CI хуки не нужны, а вне git-репозитория их некуда устанавливать.
+if (!isCi && existsSync(".git")) {
+  run("hk", ["install", "--mise"]);
 }
-
-process.exit(result.status ?? 1);
