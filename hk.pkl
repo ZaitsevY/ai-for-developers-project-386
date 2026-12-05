@@ -1,0 +1,20 @@
+amends "hk:/Config.pkl"
+
+import "hk:/Builtins.pkl"
+
+hooks {
+  ["pre-commit"] {
+    steps {
+      ["mise-check"] {
+        check = "mise run check"
+        exclusive = true
+      }
+    }
+  }
+
+  ["commit-msg"] {
+    steps {
+      ["conventional-commit"] = Builtins.check_conventional_commit
+    }
+  }
+}

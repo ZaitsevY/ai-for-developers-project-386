@@ -1,0 +1,101 @@
+min_version = "2026.12.3"
+
+[settings]
+experimental = true
+lockfile = true
+
+[tools]
+node = "26.14.0"
+pnpm = "12.26.0"
+hk = "2.15.0"
+pitchfork = "2.37.0"
+
+[env]
+TZ = "UTC"
+NODE_ENV = "development"
+
+[hooks]
+enter = { task = "setup" }
+postinstall = { task = "setup" }
+
+[daemons.api]
+run = "pnpm --filter @booking/api dev"
+ready_port = 3000
+
+[daemons.web]
+run = "pnpm --filter @booking/web dev"
+ready_port = 5173
+
+[tasks.setup]
+description = "Установить зависимости workspace"
+run = "node scripts/setup.mjs"
+
+[tasks.codegen]
+description = "Сгенерировать OpenAPI и клиент из TypeSpec"
+run = "pnpm codegen"
+
+[tasks."verify:codegen"]
+description = "Проверить, что сгенерированные артефакты не устарели"
+run = "node scripts/verify-codegen.mjs"
+
+[tasks.lint]
+description = "ESLint, Prettier и проверка конфигурации hk"
+run = ["hk validate", "pnpm lint"]
+
+[tasks.typecheck]
+description = "Проверить типы во всех пакетах"
+run = "pnpm typecheck"
+
+[tasks.test]
+description = "Запустить unit и integration тесты"
+run = "pnpm test"
+
+[tasks."test:watch"]
+run = "pnpm --filter @booking/api test:watch"
+
+[tasks.build]
+description = "Собрать API и web"
+depends = ["codegen"]
+run = "pnpm build"
+
+[tasks.smoke]
+description = "Прогнать smoke-тест собранного приложения"
+depends = ["build"]
+run = "node scripts/smoke.mjs"
+
+[tasks.verify]
+description = "Линтер, типы и тесты"
+run = ["mise run lint", "mise run typecheck", "mise run test"]
+
+[tasks.check]
+description = "Полная проверка: codegen, drift, lint, types, tests, build, smoke"
+depends = ["setup"]
+run = [
+  "mise run codegen",
+  "mise run verify:codegen",
+  "mise run verify",
+  "mise run build",
+  "mise run smoke",
+]
+
+[tasks.dev]
+description = "Запустить API и web через mise daemons"
+daemons = ["api", "web"]
+run = "echo API: http://127.0.0.1:3000  Web: http://127.0.0.1:5173"
+
+[tasks.hooks]
+description = "Установить Git hooks через hk"
+run = "hk install --mise"
+
+[tasks.format]
+description = "Отформатировать репозиторий Prettier"
+run = "pnpm format"
+
+[tasks."docker:build"]
+run = "docker build -t call-booking ."
+
+[tasks."docker:up"]
+run = "docker compose up --build -d"
+
+[tasks."docker:down"]
+run = "docker compose down"
