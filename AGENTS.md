@@ -49,3 +49,17 @@ Fullstack-приложение для записи на звонки: Fastify AP
   человека. Исключения, скрывающие security-находку, обязаны иметь дату пересмотра.
 - Приложение должно собираться и запускаться в Docker; локальная сборка образа не
   заменяет Docker job в CI.
+
+## Agent skills
+
+### Issue tracker
+
+Задачи живут в GitHub Issues этого репозитория, через `gh` CLI. См. `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Пять канонических ролей, строки меток совпадают с именами ролей. См. `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: один `GLOSSARY.md` в корне плюс `docs/adr/`. См. `docs/agents/domain.md`.
