@@ -9,6 +9,12 @@ node = "26.14.0"
 pnpm = "12.26.0"
 hk = "2.15.0"
 pitchfork = "2.37.0"
+shellcheck = "0.12.0"
+jactionlint = "2.7.1"
+hadolint = "2.15.1"
+betterleaks = "1.10.1"
+osv-scanner = "2.7.1"
+"github:agent-sh/agnix" = "0.64.1"
 
 [env]
 TZ = "UTC"
@@ -67,13 +73,48 @@ run = "node scripts/smoke.mjs"
 description = "Линтер, типы и тесты"
 run = ["mise run lint", "mise run typecheck", "mise run test"]
 
+[tasks."lint:workflows"]
+description = "Проверить GitHub Actions через jactionlint"
+run = "node scripts/lint-workflows.mjs"
+
+[tasks."lint:docker"]
+description = "Проверить Dockerfile через Hadolint"
+run = "hadolint Dockerfile"
+
+[tasks.secrets]
+description = "Проверить git-историю на секреты через Betterleaks"
+run = "betterleaks git . --no-banner --no-color"
+
+[tasks.knip]
+description = "Найти неиспользуемые файлы, экспорты и зависимости"
+run = "pnpm exec knip"
+
+[tasks.deps]
+description = "Проверить единые версии зависимостей через syncpack"
+run = "pnpm exec syncpack lint"
+
+[tasks.agnix]
+description = "Проверить AGENTS.md и agent-конфигурацию"
+run = "agnix . --strict"
+
+[tasks.audit]
+description = "Проверить зависимости на известные уязвимости через OSV-Scanner"
+run = "osv-scanner scan source -L pnpm-lock.yaml --config osv-scanner.toml"
+
 [tasks.check]
-description = "Полная проверка: codegen, drift, lint, types, tests, build, smoke"
+description = "Полная проверка: codegen, drift, линтеры, типы, тесты, безопасность, build, smoke"
 depends = ["setup"]
 run = [
   "mise run codegen",
   "mise run verify:codegen",
   "mise run verify",
+  "mise run knip",
+  "mise run deps",
+  "mise run lint:workflows",
+  "mise run lint:docker",
+  "mise run secrets",
+  "mise run agnix",
+  "mise run audit",
   "mise run build",
   "mise run smoke",
 ]

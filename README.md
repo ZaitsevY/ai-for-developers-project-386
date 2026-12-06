@@ -29,6 +29,7 @@
 | API         | Node.js 26, TypeScript 5.9, Fastify 5, Zod 4, lowdb 7, async-mutex                               |
 | Frontend    | React 19, Vite 8, React Router 8, TanStack Query 5, Tailwind CSS 4, shadcn/ui, React Hook Form 7 |
 | Инструменты | mise, pnpm 12, Vitest 5, ESLint 10, Prettier 3, hk, pitchfork                                    |
+| Качество    | Knip, syncpack, jactionlint, Hadolint, Betterleaks, OSV-Scanner, agnix, Renovate                 |
 | Доставка    | Docker (multi-stage), Docker Compose, GitHub Actions                                             |
 
 ## Структура репозитория
@@ -41,8 +42,8 @@
 ├── packages
 │   ├── api-spec            # TypeSpec-контракт и сгенерированный OpenAPI
 │   └── api-client          # сгенерированный SDK и Zod-схемы
-├── scripts                 # setup, verify-codegen, smoke
-├── docs                    # архитектура и детали реализации
+├── scripts                 # setup, verify-codegen, lint-workflows, smoke
+├── docs                    # архитектура, quality gates и детали реализации
 ├── mise.toml               # версии инструментов, задачи, hooks, daemons
 ├── hk.pkl                  # Git pre-commit hook через hk
 ├── Dockerfile
@@ -142,23 +143,36 @@ mise run codegen
 
 ## Команды
 
-| Команда                   | Что делает                                                             |
-| ------------------------- | ---------------------------------------------------------------------- |
-| `mise run setup`          | Устанавливает зависимости workspace (используется в hooks)             |
-| `mise run dev`            | Запускает API и web через mise daemons                                 |
-| `mise run codegen`        | Генерирует OpenAPI и SDK                                               |
-| `mise run verify:codegen` | Проверяет актуальность сгенерированных артефактов                      |
-| `mise run lint`           | `hk validate`, ESLint и Prettier                                       |
-| `mise run typecheck`      | Проверка типов во всех пакетах                                         |
-| `mise run test`           | Unit и integration-тесты API и web                                     |
-| `mise run build`          | Сборка API и SPA                                                       |
-| `mise run smoke`          | Сборка и smoke-проверка запущенного API                                |
-| `mise run check`          | Полный набор проверок: codegen, drift, lint, типы, тесты, build, smoke |
-| `mise run hooks`          | Устанавливает Git hooks через hk (pre-commit и commit-msg)             |
-| `mise run format`         | Форматирует проект Prettier                                            |
+| Команда                   | Что делает                                                                    |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `mise run setup`          | Устанавливает зависимости workspace (используется в hooks)                    |
+| `mise run dev`            | Запускает API и web через mise daemons                                        |
+| `mise run codegen`        | Генерирует OpenAPI и SDK                                                      |
+| `mise run verify:codegen` | Проверяет актуальность сгенерированных артефактов                             |
+| `mise run lint`           | `hk validate`, ESLint и Prettier                                              |
+| `mise run typecheck`      | Проверка типов во всех пакетах                                                |
+| `mise run test`           | Unit и integration-тесты API и web                                            |
+| `mise run build`          | Сборка API и SPA                                                              |
+| `mise run smoke`          | Сборка и smoke-проверка запущенного API                                       |
+| `mise run knip`           | Ищет неиспользуемые файлы, экспорты и зависимости                             |
+| `mise run deps`           | Проверяет единые версии зависимостей в workspace                              |
+| `mise run lint:workflows` | Проверяет GitHub Actions через jactionlint и ShellCheck                       |
+| `mise run lint:docker`    | Проверяет Dockerfile через Hadolint                                           |
+| `mise run secrets`        | Ищет секреты в Git-истории через Betterleaks                                  |
+| `mise run agnix`          | Проверяет `AGENTS.md` и agent-конфигурацию                                    |
+| `mise run audit`          | Ищет уязвимости в зависимостях через OSV-Scanner                              |
+| `mise run check`          | Полный набор проверок: codegen, lint, типы, тесты, безопасность, build, smoke |
+| `mise run hooks`          | Устанавливает Git hooks через hk (pre-commit и commit-msg)                    |
+| `mise run format`         | Форматирует проект Prettier                                                   |
 
 `mise run check` — та же команда, которую вызывает GitHub Actions и Git pre-commit hook
 (`hk.pkl`). Это гарантирует одинаковые проверки локально и в CI.
+
+Дополнительно проверяются GitHub Actions (jactionlint), Dockerfile (Hadolint),
+зависимости (OSV-Scanner), Git-история на секреты (Betterleaks), мёртвый код (Knip),
+версии пакетов (syncpack) и структура `AGENTS.md` (agnix). Раз в неделю
+`.github/workflows/security.yml` повторяет security-проверки и валидирует Renovate.
+Подробнее — в [docs/quality-gates.md](docs/quality-gates.md).
 
 ## Соглашение о коммитах
 

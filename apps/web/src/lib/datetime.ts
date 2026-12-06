@@ -2,7 +2,7 @@ import { TZDate } from "@date-fns/tz";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
 
-export const MOSCOW_TIME_ZONE = "Europe/Moscow";
+const MOSCOW_TIME_ZONE = "Europe/Moscow";
 
 function toMoscow(date: Date | string): TZDate {
   return new TZDate(typeof date === "string" ? new Date(date) : date, MOSCOW_TIME_ZONE);

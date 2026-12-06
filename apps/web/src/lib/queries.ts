@@ -11,7 +11,7 @@ import {
 import type { CreateBookingInput, MeetingTypeInput } from "@booking/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-export const queryKeys = {
+const queryKeys = {
   owner: ["owner"] as const,
   meetingTypes: ["meeting-types"] as const,
   meetingType: (id: string) => ["meeting-type", id] as const,

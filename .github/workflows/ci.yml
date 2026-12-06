@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: ["**"]
+    branches: ["main"]
   pull_request:
 
 permissions:
@@ -16,16 +16,19 @@ jobs:
   check:
     name: Check (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Install tools from mise
-        uses: jdx/mise-action@v5
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
       - name: Run the same checks as local development
         run: mise run check
@@ -33,9 +36,10 @@ jobs:
   docker:
     name: Docker image
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Build image
         run: docker build --tag call-booking:ci .
@@ -43,9 +47,10 @@ jobs:
       - name: Run container and verify it serves the app
         run: |
           docker run --detach --name call-booking-ci --publish 3000:3000 call-booking:ci
-          for attempt in $(seq 1 30); do
+          for _ in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:3000/api/health >/dev/null \
-              && curl -fsS http://127.0.0.1:3000/ | grep -q 'id="root"'; then
+              && curl -fsS http://127.0.0.1:3000/ -o /tmp/index.html \
+              && grep -q 'id="root"' /tmp/index.html; then
               echo "Container is healthy"
               exit 0
             fi

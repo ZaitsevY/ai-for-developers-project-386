@@ -23,12 +23,12 @@ import type {
   Owner,
 } from "../domain/schemas.js";
 
-export interface SlotDto {
+interface SlotDto {
   start: string;
   end: string;
 }
 
-export interface DayAvailabilityDto {
+interface DayAvailabilityDto {
   date: string;
   slots: SlotDto[];
 }

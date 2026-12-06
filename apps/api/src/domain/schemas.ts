@@ -1,16 +1,16 @@
 import { z } from "zod";
 
-export const durationMinutesSchema = z.union([z.literal(15), z.literal(30), z.literal(60)]);
+const durationMinutesSchema = z.union([z.literal(15), z.literal(30), z.literal(60)]);
 export type DurationMinutes = z.infer<typeof durationMinutesSchema>;
 
-export const ownerSchema = z.object({
+const ownerSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   timeZone: z.string().min(1),
 });
 export type Owner = z.infer<typeof ownerSchema>;
 
-export const meetingTypeSchema = z.object({
+const meetingTypeSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1).max(100),
   description: z.string().max(500),
@@ -19,7 +19,7 @@ export const meetingTypeSchema = z.object({
 });
 export type MeetingType = z.infer<typeof meetingTypeSchema>;
 
-export const bookingSchema = z.object({
+const bookingSchema = z.object({
   id: z.string().min(1),
   meetingTypeId: z.string().min(1),
   meetingTypeTitle: z.string().min(1),

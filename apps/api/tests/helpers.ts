@@ -49,16 +49,3 @@ export async function getAvailability(
 
   return response.json<AvailabilityDto>();
 }
-
-export function findSlot(
-  availability: AvailabilityDto,
-  date: string,
-  startIso: string,
-): { start: string; end: string } {
-  const day = availability.days.find((item) => item.date === date);
-  const slot = day?.slots.find((item) => item.start === startIso);
-  if (!slot) {
-    throw new Error(`Slot ${startIso} not found on ${date}`);
-  }
-  return slot;
-}

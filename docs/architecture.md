@@ -189,10 +189,12 @@ Seed лежит в `apps/api/seed/db.seed.json` и попадает в productio
 - `scripts/smoke.mjs` — поднимает собранное приложение на случайном порту, проходит
   основной сценарий бронирования и проверяет отдачу SPA.
 
-`mise run check` объединяет codegen, drift-проверку, линтер, типы, тесты, сборку и
-smoke. Тот же набор запускается в GitHub Actions на Ubuntu и Windows и в pre-commit
-hook через hk. Сообщения коммитов проверяются отдельным `commit-msg` hook на
-соответствие Conventional Commits.
+`mise run check` объединяет codegen, drift-проверку, линтер, типы, тесты, проверки
+мёртвого кода, версий, workflows, Dockerfile, секретов, agent-файлов, уязвимостей,
+сборку и smoke. Тот же набор запускается в GitHub Actions на Ubuntu и Windows и в
+pre-commit hook через hk. Сообщения коммитов проверяются отдельным `commit-msg` hook на
+соответствие Conventional Commits. Security-проверки дополнительно запускаются по
+расписанию в `.github/workflows/security.yml`.
 
 ## Docker
 

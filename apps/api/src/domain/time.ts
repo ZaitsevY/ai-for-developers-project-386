@@ -1,4 +1,4 @@
-export const MOSCOW_TIME_ZONE = "Europe/Moscow";
+const MOSCOW_TIME_ZONE = "Europe/Moscow";
 
 interface ZonedParts {
   date: string;
@@ -49,7 +49,7 @@ export function toMoscowDate(date: Date): string {
   return getZonedParts(date).date;
 }
 
-export function parseDate(date: string): { year: number; month: number; day: number } {
+function parseDate(date: string): { year: number; month: number; day: number } {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   if (!match) {
     throw new Error(`Некорректная дата: ${date}`);
