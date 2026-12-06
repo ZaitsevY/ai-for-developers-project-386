@@ -1,5 +1,7 @@
 # Запись на звонок
 
+[![hexlet-check](https://github.com/ZaitsevY/ai-for-developers-project-386/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/ZaitsevY/ai-for-developers-project-386/actions)
+
 Учебный fullstack-проект: календарь записи на звонки без регистрации. Владелец создаёт
 типы встреч, гость выбирает свободный слот на ближайшие две недели и бронирует время.
 Контракт API описан на TypeSpec, из него генерируются OpenAPI-спецификация и типизированный
