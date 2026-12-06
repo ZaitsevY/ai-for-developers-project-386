@@ -1,6 +1,10 @@
 import type { KnipConfig } from "knip";
 
 const config: KnipConfig = {
+  ignore: [
+    // Vendored code of installed skills: their file layout is set by the skill authors.
+    ".agents/**",
+  ],
   ignoreDependencies: [
     // Imported from packages/api-spec/main.tsp; Knip does not parse TypeSpec.
     "@typespec/http",

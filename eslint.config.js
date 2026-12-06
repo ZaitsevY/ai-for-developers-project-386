@@ -10,6 +10,8 @@ export default tseslint.config(
       "**/node_modules/**",
       "**/dist/**",
       "**/coverage/**",
+      // Вендоренный код установленных скиллов: формат и линт задают их авторы.
+      ".agents/**",
       "**/generated/**",
       "packages/api-spec/openapi/**",
       "data/**",

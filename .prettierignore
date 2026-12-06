@@ -1,6 +1,8 @@
 node_modules
 dist
 coverage
+# Вендоренный код установленных скиллов: формат задают их авторы.
+.agents
 pnpm-lock.yaml
 mise.lock
 apps/api/data
