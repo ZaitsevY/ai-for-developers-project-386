@@ -161,7 +161,7 @@ paths:
   /api/owner:
     get:
       operationId: getOwner
-      summary: Профиль владельца календаря
+      summary: Профиль организатора календаря
       parameters: []
       responses:
         '200':
@@ -173,7 +173,7 @@ paths:
   /api/owner/bookings/upcoming:
     get:
       operationId: getUpcomingBookings
-      summary: Предстоящие записи владельца
+      summary: Предстоящие записи организатора
       parameters: []
       responses:
         '200':

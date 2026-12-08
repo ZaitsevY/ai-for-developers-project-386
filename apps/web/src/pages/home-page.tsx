@@ -16,7 +16,7 @@ const features = [
   {
     icon: Clock3,
     title: "09:00–18:00 МСК",
-    description: "Свободные слоты формируются по длительности встречи.",
+    description: "Свободные слоты формируются по длительности типа звонка.",
   },
   {
     icon: ShieldCheck,
@@ -38,11 +38,11 @@ export function HomePage() {
             Запись открыта
           </Badge>
           <h1 className="max-w-2xl text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
-            Выберите формат звонка и удобное время
+            Выберите тип звонка и удобное время
           </h1>
           <p className="text-muted-foreground max-w-xl text-base leading-relaxed">
-            Запись без регистрации: выберите тип встречи, посмотрите свободные слоты на ближайшие
-            две недели и забронируйте время. Все встречи проходят по московскому времени.
+            Запись без регистрации: выберите тип звонка, посмотрите свободные слоты на ближайшие две
+            недели и забронируйте время. Время указано по Москве.
           </p>
           {ownerQuery.data ? (
             <p className="text-muted-foreground text-sm">
@@ -82,7 +82,7 @@ export function HomePage() {
             Типы звонков
           </h2>
           <p className="text-muted-foreground text-sm">
-            Выберите подходящий формат встречи, чтобы перейти к календарю.
+            Выберите подходящий тип звонка, чтобы перейти к календарю.
           </p>
         </div>
 
@@ -111,7 +111,7 @@ export function HomePage() {
           <Card>
             <CardContent className="text-muted-foreground py-8 text-center text-sm">
               Пока нет доступных типов звонков. Загляните позже или создайте тип в кабинете
-              владельца.
+              организатора.
             </CardContent>
           </Card>
         ) : (

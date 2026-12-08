@@ -42,7 +42,7 @@ export function AppLayout() {
               }
             >
               <LayoutDashboard className="size-4" />
-              <span className="hidden sm:inline">Кабинет владельца</span>
+              <span className="hidden sm:inline">Кабинет организатора</span>
               <span className="sm:hidden">Кабинет</span>
             </NavLink>
           </nav>

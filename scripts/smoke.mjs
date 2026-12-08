@@ -71,7 +71,7 @@ try {
     assert.ok(Date.parse(body.timestamp));
   });
 
-  await step("GET /api/owner возвращает владельца", async () => {
+  await step("GET /api/owner возвращает организатора", async () => {
     const { response, body } = await request("/api/owner");
     assert.equal(response.status, 200);
     assert.ok(body.id && body.name && body.timeZone);

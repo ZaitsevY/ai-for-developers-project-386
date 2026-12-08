@@ -33,7 +33,7 @@ function startAt(date: string, hour: number, minute = 0): string {
 }
 
 describe("служебные маршруты", () => {
-  it("отдаёт health, владельца и типы звонков", async () => {
+  it("отдаёт health, организатора и типы звонков", async () => {
     const health = await context.app.inject({ method: "GET", url: "/api/health" });
     expect(health.statusCode).toBe(200);
     expect(health.json()).toMatchObject({ status: "ok" });
@@ -101,7 +101,7 @@ describe("создание типа звонка", () => {
     expect(response.json<ProblemResponse>().code).toBe("VALIDATION_ERROR");
   });
 
-  it("возвращает 404 для неизвестного типа встречи", async () => {
+  it("возвращает 404 для неизвестного типа звонка", async () => {
     const response = await context.app.inject({
       method: "GET",
       url: "/api/meeting-types/unknown/availability",
@@ -178,7 +178,7 @@ describe("создание записи", () => {
     expect(overlapping.json<ProblemResponse>().code).toBe("SLOT_TAKEN");
   });
 
-  it("разрешает встречи встык", async () => {
+  it("разрешает записи встык", async () => {
     const slot = await getAvailability(context.app, "mt-intro-30");
     const date = slot.days[0]!.date;
 

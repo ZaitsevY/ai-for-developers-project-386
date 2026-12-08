@@ -212,7 +212,7 @@ export const getGetOwnerUrl = () => {
 }
 
 /**
- * @summary Профиль владельца календаря
+ * @summary Профиль организатора календаря
  */
 export const getOwner = async ( options?: Parameters<typeof apiFetch>[1]): Promise<Owner> => {
 
@@ -236,7 +236,7 @@ export const getGetUpcomingBookingsUrl = () => {
 }
 
 /**
- * @summary Предстоящие записи владельца
+ * @summary Предстоящие записи организатора
  */
 export const getUpcomingBookings = async ( options?: Parameters<typeof apiFetch>[1]): Promise<Booking[]> => {
 

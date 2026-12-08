@@ -64,7 +64,7 @@ export function MeetingTypeForm({ onSubmit, isPending = false, error }: MeetingT
         <Label htmlFor="meeting-description">Описание</Label>
         <Textarea
           id="meeting-description"
-          placeholder="Коротко расскажите, для чего эта встреча"
+          placeholder="Коротко расскажите, для чего этот звонок"
           aria-invalid={Boolean(form.formState.errors.description)}
           {...form.register("description")}
         />

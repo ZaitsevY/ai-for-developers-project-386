@@ -45,7 +45,7 @@ describe("bookingWindow", () => {
 describe("rangesOverlap", () => {
   const at = (hour: number, minute = 0) => new Date(Date.UTC(2026, 5, 11, hour, minute));
 
-  it("разрешает встречи встык", () => {
+  it("разрешает записи встык", () => {
     expect(rangesOverlap(at(10), at(10, 30), at(10, 30), at(11))).toBe(false);
   });
 

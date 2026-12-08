@@ -39,13 +39,13 @@ export function OwnerPage() {
         <div className="space-y-2">
           <Badge variant="secondary" className="w-fit gap-1.5">
             <UserRound className="size-3" />
-            Кабинет владельца
+            Кабинет организатора
           </Badge>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {ownerQuery.data ? `Здравствуйте, ${ownerQuery.data.name}` : "Управление календарём"}
           </h1>
           <p className="text-muted-foreground max-w-2xl text-sm">
-            Создавайте типы звонков и следите за предстоящими встречами. Время отображается по
+            Создавайте типы звонков и следите за предстоящими записями. Время отображается по
             Москве.
           </p>
         </div>

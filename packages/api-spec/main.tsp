@@ -139,7 +139,7 @@ namespace Api {
   @get
   op getHealth(): HealthStatus;
 
-  @summary("Профиль владельца календаря")
+  @summary("Профиль организатора календаря")
   @operationId("getOwner")
   @route("/owner")
   @get
@@ -181,7 +181,7 @@ namespace Api {
   @get
   op getBooking(@path id: string): Booking | NotFoundProblem;
 
-  @summary("Предстоящие записи владельца")
+  @summary("Предстоящие записи организатора")
   @operationId("getUpcomingBookings")
   @route("/owner/bookings/upcoming")
   @get

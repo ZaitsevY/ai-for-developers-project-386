@@ -68,7 +68,7 @@ export function BookingResultPage() {
           <div className="space-y-1">
             <h1 className="text-xl font-semibold tracking-tight">Вы записаны!</h1>
             <p className="text-muted-foreground text-sm">
-              Встреча «{booking.meetingTypeTitle}» забронирована.
+              Запись «{booking.meetingTypeTitle}» создана.
             </p>
           </div>
           <Badge variant="success">{pluralizeMinutes(booking.durationMinutes)}</Badge>
@@ -116,7 +116,7 @@ export function BookingResultPage() {
             </Button>
             <Button asChild variant="outline" className="flex-1">
               <Link to="/owner">
-                Кабинет владельца
+                Кабинет организатора
                 <ArrowRight />
               </Link>
             </Button>
