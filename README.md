@@ -204,14 +204,14 @@ ci: run checks on ubuntu and windows
 
 ## Переменные окружения
 
-| Переменная     | По умолчанию                 | Описание                 |
-| -------------- | ---------------------------- | ------------------------ |
-| `HOST`         | `127.0.0.1`                  | Адрес прослушивания API  |
-| `PORT`         | `3000`                       | Порт API                 |
-| `DATA_DIR`     | `apps/api/data`              | Каталог JSON-базы        |
-| `SEED_FILE`    | `apps/api/seed/db.seed.json` | Seed для первого запуска |
-| `WEB_DIST_DIR` | `apps/web/dist`              | Каталог собранного SPA   |
-| `LOG_LEVEL`    | `info`                       | Уровень логов Fastify    |
+| Переменная     | По умолчанию                 | Описание                     |
+| -------------- | ---------------------------- | ---------------------------- |
+| `HOST`         | `127.0.0.1`                  | Адрес прослушивания API      |
+| `PORT`         | `3000`                       | Порт API (в Docker и деплое) |
+| `DATA_DIR`     | `apps/api/data`              | Каталог JSON-базы            |
+| `SEED_FILE`    | `apps/api/seed/db.seed.json` | Seed для первого запуска     |
+| `WEB_DIST_DIR` | `apps/web/dist`              | Каталог собранного SPA       |
+| `LOG_LEVEL`    | `info`                       | Уровень логов Fastify        |
 
 Часовой пояс (`Europe/Moscow`) и длина окна (14 дней) заданы в коде и покрыты тестами.
 
@@ -221,15 +221,23 @@ ci: run checks on ubuntu and windows
 docker compose up --build
 ```
 
-Приложение будет доступно на http://127.0.0.1:3000. Данные хранятся в именованном томе
-`booking-data`; при первом запуске база создаётся из seed. Контейнер работает от
-непривилегированного пользователя `node`, имеет healthcheck на `/api/health`.
+Приложение будет доступно на http://127.0.0.1:3000. Порт берётся из переменной `PORT`
+и для API, и для публикации контейнера; по умолчанию — `3000`. Другой порт:
+
+```bash
+PORT=8080 docker compose up --build
+# приложение — http://127.0.0.1:8080
+```
+
+Данные хранятся в именованном томе `booking-data`; при первом запуске база создаётся из
+seed. Контейнер работает от непривилегированного пользователя `node`, имеет healthcheck
+на `/api/health`, который проверяет тот же порт из `PORT`.
 
 Без Compose:
 
 ```bash
 docker build -t call-booking .
-docker run --rm -p 3000:3000 -v booking-data:/app/data call-booking
+docker run --rm -e PORT=8080 -p 8080:8080 -v booking-data:/app/data call-booking
 ```
 
 ## Данные

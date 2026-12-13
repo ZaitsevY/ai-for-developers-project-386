@@ -29,7 +29,8 @@
 ## CI
 
 - `.github/workflows/ci.yml` запускает `mise run check` на Ubuntu и Windows, затем
-  собирает Docker-образ и проверяет, что контейнер отвечает на `/api/health` и отдаёт SPA.
+  собирает Docker-образ и проверяет, что контейнер на порту из `PORT` (в CI — не
+  стандартном) отвечает на `/api/health` и отдаёт SPA.
 - `.github/workflows/security.yml` раз в неделю запускает OSV-скан, проверку Git-истории
   на секреты и валидацию конфигурации Renovate.
 - `.github/workflows/hexlet-check.yml` принадлежит проверяющей системе и не редактируется.

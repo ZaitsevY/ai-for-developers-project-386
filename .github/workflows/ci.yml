@@ -44,14 +44,16 @@ jobs:
       - name: Build image
         run: docker build --tag call-booking:ci .
 
-      - name: Run container and verify it serves the app
+      - name: Run container on a non-default PORT and verify it serves the app
+        env:
+          PORT: "8080"
         run: |
-          docker run --detach --name call-booking-ci --publish 3000:3000 call-booking:ci
+          docker run --detach --name call-booking-ci --env PORT="$PORT" --publish "$PORT:$PORT" call-booking:ci
           for _ in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:3000/api/health >/dev/null \
-              && curl -fsS http://127.0.0.1:3000/ -o /tmp/index.html \
+            if curl -fsS "http://127.0.0.1:$PORT/api/health" >/dev/null \
+              && curl -fsS "http://127.0.0.1:$PORT/" -o /tmp/index.html \
               && grep -q 'id="root"' /tmp/index.html; then
-              echo "Container is healthy"
+              echo "Container is healthy on port $PORT"
               exit 0
             fi
             sleep 1
