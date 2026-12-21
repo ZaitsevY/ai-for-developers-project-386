@@ -191,13 +191,17 @@ Seed лежит в `apps/api/seed/db.seed.json` и попадает в productio
 - `scripts/smoke.mjs` — поднимает собранное приложение на случайном порту, проходит
   основной сценарий бронирования и проверяет отдачу SPA, включая глубокую ссылку
   `/book/:id`.
+- `scripts/browser-test.mjs` — браузерный E2E-сценарий Playwright против собранного
+  приложения на случайном порту: гость выбирает тип звонка и слот, подтверждает запись,
+  после чего запись видна в кабинете организатора. Решение и его границы с jsdom-тестом
+  и smoke зафиксированы в `docs/adr/0003-browser-e2e-against-built-server.md`.
 
 `mise run check` объединяет codegen, drift-проверку, линтер, типы, тесты, проверки
 мёртвого кода, версий, workflows, Dockerfile, секретов, agent-файлов, уязвимостей,
-сборку и smoke. Тот же набор запускается в GitHub Actions на Ubuntu и Windows и в
-pre-commit hook через hk. Сообщения коммитов проверяются отдельным `commit-msg` hook на
-соответствие Conventional Commits. Security-проверки дополнительно запускаются по
-расписанию в `.github/workflows/security.yml`.
+сборку, smoke и браузерный E2E. Тот же набор запускается в GitHub Actions на Ubuntu и
+Windows и в pre-commit hook через hk. Сообщения коммитов проверяются отдельным
+`commit-msg` hook на соответствие Conventional Commits. Security-проверки дополнительно
+запускаются по расписанию в `.github/workflows/security.yml`.
 
 ## Docker
 
