@@ -33,7 +33,7 @@ run = "pnpm --filter @booking/web dev"
 ready_port = 5173
 
 [tasks.setup]
-description = "Установить зависимости workspace"
+description = "Установить зависимости workspace, Chromium и Git hooks"
 run = "node scripts/setup.mjs"
 
 [tasks.codegen]

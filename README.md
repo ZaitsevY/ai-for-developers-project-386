@@ -44,7 +44,7 @@
 ├── packages
 │   ├── api-spec            # TypeSpec-контракт и сгенерированный OpenAPI
 │   └── api-client          # сгенерированный SDK и Zod-схемы
-├── scripts                 # setup, verify-codegen, lint-workflows, smoke
+├── scripts                 # setup, verify-codegen, lint-workflows, smoke, browser-test
 ├── docs                    # архитектура, quality gates и детали реализации
 ├── mise.toml               # версии инструментов, задачи, hooks, daemons
 ├── hk.pkl                  # Git pre-commit hook через hk
@@ -65,8 +65,8 @@ mise run setup
 mise run dev
 ```
 
-`mise run setup` устанавливает зависимости и Git hooks через hk. Отдельная команда
-`mise run hooks` переустанавливает их вручную.
+`mise run setup` устанавливает зависимости, Chromium для Playwright и Git hooks через
+hk. Отдельная команда `mise run hooks` переустанавливает hooks вручную.
 
 После запуска:
 
@@ -147,7 +147,7 @@ mise run codegen
 
 | Команда                   | Что делает                                                                                    |
 | ------------------------- | --------------------------------------------------------------------------------------------- |
-| `mise run setup`          | Устанавливает зависимости workspace (используется в hooks)                                    |
+| `mise run setup`          | Устанавливает зависимости workspace, Chromium и Git hooks (используется в hooks)              |
 | `mise run dev`            | Запускает API и web через mise daemons                                                        |
 | `mise run codegen`        | Генерирует OpenAPI и SDK                                                                      |
 | `mise run verify:codegen` | Проверяет актуальность сгенерированных артефактов                                             |
