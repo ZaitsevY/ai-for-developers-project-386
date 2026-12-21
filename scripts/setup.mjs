@@ -28,7 +28,13 @@ if (isCi && existsSync("pnpm-lock.yaml")) {
 }
 
 run("pnpm", installArgs);
-run("pnpm", ["exec", "playwright", "install", "chromium"]);
+
+const browserArgs = ["exec", "playwright", "install"];
+if (process.platform === "linux" && !isCi) {
+  browserArgs.push("--with-deps");
+}
+browserArgs.push("chromium");
+run("pnpm", browserArgs);
 
 // В CI хуки не нужны, а вне git-репозитория их некуда устанавливать.
 if (!isCi && existsSync(".git")) {
