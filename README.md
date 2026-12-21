@@ -145,27 +145,28 @@ mise run codegen
 
 ## Команды
 
-| Команда                   | Что делает                                                                    |
-| ------------------------- | ----------------------------------------------------------------------------- |
-| `mise run setup`          | Устанавливает зависимости workspace (используется в hooks)                    |
-| `mise run dev`            | Запускает API и web через mise daemons                                        |
-| `mise run codegen`        | Генерирует OpenAPI и SDK                                                      |
-| `mise run verify:codegen` | Проверяет актуальность сгенерированных артефактов                             |
-| `mise run lint`           | `hk validate`, ESLint и Prettier                                              |
-| `mise run typecheck`      | Проверка типов во всех пакетах                                                |
-| `mise run test`           | Unit и integration-тесты API и web                                            |
-| `mise run build`          | Сборка API и SPA                                                              |
-| `mise run smoke`          | Сборка и smoke-проверка запущенного API                                       |
-| `mise run knip`           | Ищет неиспользуемые файлы, экспорты и зависимости                             |
-| `mise run deps`           | Проверяет единые версии зависимостей в workspace                              |
-| `mise run lint:workflows` | Проверяет GitHub Actions через jactionlint и ShellCheck                       |
-| `mise run lint:docker`    | Проверяет Dockerfile через Hadolint                                           |
-| `mise run secrets`        | Ищет секреты в Git-истории через Betterleaks                                  |
-| `mise run agnix`          | Проверяет `AGENTS.md` и agent-конфигурацию                                    |
-| `mise run audit`          | Ищет уязвимости в зависимостях через OSV-Scanner                              |
-| `mise run check`          | Полный набор проверок: codegen, lint, типы, тесты, безопасность, build, smoke |
-| `mise run hooks`          | Устанавливает Git hooks через hk (pre-commit и commit-msg)                    |
-| `mise run format`         | Форматирует проект Prettier                                                   |
+| Команда                   | Что делает                                                                                    |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| `mise run setup`          | Устанавливает зависимости workspace (используется в hooks)                                    |
+| `mise run dev`            | Запускает API и web через mise daemons                                                        |
+| `mise run codegen`        | Генерирует OpenAPI и SDK                                                                      |
+| `mise run verify:codegen` | Проверяет актуальность сгенерированных артефактов                                             |
+| `mise run lint`           | `hk validate`, ESLint и Prettier                                                              |
+| `mise run typecheck`      | Проверка типов во всех пакетах                                                                |
+| `mise run test`           | Unit и integration-тесты API и web                                                            |
+| `mise run build`          | Сборка API и SPA                                                                              |
+| `mise run smoke`          | Сборка и smoke-проверка запущенного API                                                       |
+| `mise run test:browser`   | Сборка и браузерный E2E-сценарий с настоящим сервером                                         |
+| `mise run knip`           | Ищет неиспользуемые файлы, экспорты и зависимости                                             |
+| `mise run deps`           | Проверяет единые версии зависимостей в workspace                                              |
+| `mise run lint:workflows` | Проверяет GitHub Actions через jactionlint и ShellCheck                                       |
+| `mise run lint:docker`    | Проверяет Dockerfile через Hadolint                                                           |
+| `mise run secrets`        | Ищет секреты в Git-истории через Betterleaks                                                  |
+| `mise run agnix`          | Проверяет `AGENTS.md` и agent-конфигурацию                                                    |
+| `mise run audit`          | Ищет уязвимости в зависимостях через OSV-Scanner                                              |
+| `mise run check`          | Полный набор проверок: codegen, lint, типы, тесты, безопасность, build, smoke, браузерный E2E |
+| `mise run hooks`          | Устанавливает Git hooks через hk (pre-commit и commit-msg)                                    |
+| `mise run format`         | Форматирует проект Prettier                                                                   |
 
 `mise run check` — та же команда, которую вызывает GitHub Actions и Git pre-commit hook
 (`hk.pkl`). Это гарантирует одинаковые проверки локально и в CI.
